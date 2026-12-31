@@ -1,0 +1,59 @@
+@keyframes newyear-twinkle {
+  to {
+    background-position-y: -1176px;
+  }
+}
+@keyframes newyear-roll {
+  from {
+    transform: translateX(-3px) rotate(-14deg);
+  }
+  to {
+    transform: translateX(3px) rotate(14deg);
+  }
+}
+header {
+  position: relative;
+  padding-top: 50px;
+}
+header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 49px;
+  pointer-events: none;
+  background: url(decor/lanterns-twinkle.png) 0 0 repeat-x;
+  image-rendering: pixelated;
+  animation: newyear-twinkle 3.84s steps(24) infinite;
+}
+.newyear-temari {
+  flex: none;
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  position: relative;
+  top: -5px;
+  margin: -4px 6px -4px 4px;
+  background: url(decor/temari.png);
+  image-rendering: pixelated;
+  animation: newyear-roll 2.6s ease-in-out infinite alternate;
+}
+.newyear-stage {
+  position: absolute;
+  bottom: 0;
+}
+.newyear-stage[hidden] {
+  display: none;
+}
+@media (min-width: 780px) {
+  header {
+    min-height: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header::before,
+  .newyear-temari {
+    animation: none;
+  }
+}
