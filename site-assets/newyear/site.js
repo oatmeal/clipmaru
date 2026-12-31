@@ -58,10 +58,10 @@
     }
     const temari = $("header [data-newyear]");
     if (temari) temari.addEventListener("click", () => {
-      if (!cv.hidden) egg.play();
+      if (!cv.hidden) cv.click();
     });
-    new IntersectionObserver(([e]) => {
-      onScreen = e.isIntersecting;
+    new IntersectionObserver((es) => {
+      onScreen = es.at(-1).isIntersecting;
       idle();
     }).observe($("header"));
     const ro = new ResizeObserver(place);
